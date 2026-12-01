@@ -1,989 +1,280 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shekina Banza Wandelewe - Développeur Full-Stack Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/lib/typed.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-        .glass { backdrop-filter: blur(20px); background: rgba(255,255,255,0.1); }
-        .gradient-text { background: linear-gradient(135deg, #58a6ff 0%, #1f6feb 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #161b22; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #58a6ff, #1f6feb); border-radius: 4px; }
-        .github-dark { background: linear-gradient(to bottom, #0d1117 0%, #161b22 50%, #0d1117 100%); }
-
-        .timeline-container { position: relative; }
-        .timeline-line { position: absolute; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: linear-gradient(to bottom, #58a6ff, #1f6feb, #58a6ff); border-radius: 2px; }
-        .timeline-item { position: relative; width: 50%; padding: 20px 40px; }
-        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
-        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
-        .timeline-dot { position: absolute; width: 24px; height: 24px; background: linear-gradient(135deg, #58a6ff, #1f6feb); border-radius: 50%; border: 4px solid #0d1117; top: 30px; z-index: 10; }
-        .timeline-item:nth-child(odd) .timeline-dot { right: -12px; }
-        .timeline-item:nth-child(even) .timeline-dot { left: -12px; }
-        .timeline-card { background: rgba(33, 38, 45, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 20px; padding: 24px; transition: all 0.4s ease; }
-        .timeline-card:hover { border-color: rgba(88, 166, 255, 0.6); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(88, 166, 255, 0.15); }
-
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(88, 166, 255, 0.3); }
-            50% { box-shadow: 0 0 40px rgba(88, 166, 255, 0.6); }
-        }
-        .visitor-badge { animation: pulse-glow 2s infinite; }
-
-        @media (max-width: 768px) {
-            .timeline-line { left: 20px; }
-            .timeline-item { width: 100%; left: 0 !important; padding-left: 60px; padding-right: 20px; text-align: left !important; }
-            .timeline-dot { left: 10px !important; right: auto !important; }
-        }
-    </style>
-<base target="_blank">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shekina Banza | Développeur Full‑Stack à Lubumbashi</title>
+  <meta name="description" content="Portfolio de Shekina Banza, développeur Full-Stack à Lubumbashi. Découvrez ses applications web, plateformes e-commerce et outils métier.">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="canonical" href="https://shekinabanza.github.io/Shekina-Banza/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shekina Banza | Développeur Full‑Stack">
+  <meta property="og:description" content="Applications web, plateformes e-commerce et outils métier conçus à Lubumbashi.">
+  <meta property="og:url" content="https://shekinabanza.github.io/Shekina-Banza/">
+  <meta property="og:image" content="https://shekinabanza.github.io/Shekina-Banza/assets/portrait.webp">
+  <link rel="icon" href="include/images/favicon.png">
+  <link rel="stylesheet" href="include/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/portfolio.css?v=2">
+  <script src="assets/portfolio.js" defer></script>
 </head>
-<body class="github-dark min-h-screen text-white overflow-x-hidden custom-scrollbar">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-700 px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <a href="#home" class="text-2xl font-bold gradient-text">SB</a>
-            <ul class="flex space-x-8 items-center hidden md:flex">
-                <li><a href="#home" class="hover:text-white transition-all duration-300 relative group">Accueil<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] group-hover:w-full transition-all duration-300"></span></a></li>
-                <li><a href="#about" class="hover:text-white transition-all duration-300 relative group">A propos<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] group-hover:w-full transition-all duration-300"></span></a></li>
-                <li><a href="#experience" class="hover:text-white transition-all duration-300 relative group">Experience<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] group-hover:w-full transition-all duration-300"></span></a></li>
-                <li><a href="#skills" class="hover:text-white transition-all duration-300 relative group">Competences<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] group-hover:w-full transition-all duration-300"></span></a></li>
-                <li><a href="#projects" class="hover:text-white transition-all duration-300 relative group">Projets<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] group-hover:w-full transition-all duration-300"></span></a></li>
-                <li><a href="#contact" class="hover:text-white transition-all duration-300 relative group">Contact<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] group-hover:w-full transition-all duration-300"></span></a></li>
-            </ul>
-            <div class="flex items-center space-x-4">
-                <a href="https://github.com/ShekinaBanza" target="_blank" class="text-[#58a6ff] hover:text-white transition-all">GitHub</a>
-                <a href="#contact" class="bg-[#21262d] border border-slate-700 px-6 py-2 rounded-full font-semibold hover:bg-[#30363d] hover:border-[#58a6ff] transform hover:scale-105 transition-all shadow-lg hover:shadow-xl">CV PDF</a>
-                <button id="menu-toggle" class="md:hidden p-2"><i class="fas fa-bars text-xl"></i></button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed top-20 left-0 w-full bg-[#0d1117]/80 backdrop-blur-md z-40 hidden md:hidden">
-        <ul class="py-8 space-y-4 text-center">
-            <li><a href="#home" class="block py-2 hover:text-[#58a6ff] text-xl">Accueil</a></li>
-            <li><a href="#about" class="block py-2 hover:text-[#58a6ff] text-xl">A propos</a></li>
-            <li><a href="#experience" class="block py-2 hover:text-[#58a6ff] text-xl">Experience</a></li>
-            <li><a href="#skills" class="block py-2 hover:text-[#58a6ff] text-xl">Competences</a></li>
-            <li><a href="#projects" class="block py-2 hover:text-[#58a6ff] text-xl">Projets</a></li>
-            <li><a href="#contact" class="block py-2 hover:text-[#58a6ff] text-xl">Contact</a></li>
-        </ul>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Shekina Banza, accueil"><span aria-hidden="true">SB</span> Shekina Banza</a>
+      <nav aria-label="Navigation principale"><a href="#projects">Projets</a><a href="#skills">Compétences</a><a href="#about">À propos</a><a href="#experience">Expérience</a><a href="#contact">Contact</a></nav>
+      <a class="button small" href="CV%20SHEKINA%20MODE%20IT%20DEV%20BACK.pdf" download>CV PDF</a>
     </div>
-
-    <!-- Visitor Stats Bar -->
-    <div id="visitor-stats" class="fixed bottom-4 right-4 z-50 glass border border-slate-700 rounded-2xl p-4 visitor-badge hidden md:block">
-        <div class="flex items-center space-x-4">
-            <div class="text-center">
-                <div class="text-2xl font-black text-[#58a6ff]" id="visitor-count">0</div>
-                <div class="text-xs text-slate-400">Visiteurs</div>
-            </div>
-            <div class="w-px h-10 bg-slate-700"></div>
-            <div class="text-center">
-                <div class="text-lg font-bold text-green-400" id="visitor-location">...</div>
-                <div class="text-xs text-slate-400">Votre position</div>
-            </div>
-            <div class="w-px h-10 bg-slate-700"></div>
-            <div class="text-center">
-                <div class="text-lg font-bold text-orange-400" id="online-count">0</div>
-                <div class="text-xs text-slate-400">En ligne</div>
-            </div>
+  </header>
+  <main id="main">
+    <section id="home" class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Lubumbashi, RDC</p>
+        <h1>Shekina Banza<span>.</span></h1>
+        <p class="role">Développeur <em>Full‑Stack</em></p>
+        <p class="intro">Je conçois des applications web, des plateformes e-commerce et des outils métier, de l’interface à la base de données.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Voir mes projets</a>
+          <a class="button" href="#contact">Me contacter</a>
         </div>
-    </div>
-
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-            <div class="space-y-8">
-                <div class="space-y-4">
-                    <span class="inline-block bg-[#21262d]/50 px-4 py-2 rounded-full text-sm font-semibold border border-[#30363d]">Developpeur Full-Stack</span>
-                    <h1 class="text-5xl md:text-7xl font-black leading-tight">
-                        Shekina <span class="gradient-text">Banza</span><br>
-                        <span id="typed-text" class="block text-2xl md:text-4xl font-light opacity-90"></span>
-                    </h1>
-                </div>
-                <p class="text-xl text-slate-300 max-w-lg leading-relaxed">8+ ans d'experience en developpement web, IT support et gestion de bases de donnees. Base a Lubumbashi, RDC.</p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#projects" class="bg-[#21262d] border border-[#30363d] px-8 py-4 rounded-2xl font-bold text-lg hover:bg-[#30363d] hover:border-[#58a6ff] transform hover:scale-105 transition-all shadow-lg hover:shadow-xl">Voir mes projets</a>
-                    <a href="#contact" class="border-2 border-slate-300 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-slate-900 transition-all backdrop-blur-sm">Me contacter</a>
-                </div>
-            </div>
-            <div class="relative">
-                <div class="w-80 h-80 rounded-3xl mx-auto border-4 border-[#21262d] shadow-2xl overflow-hidden">
-                    <img src="profile.png" alt="Shekina Banza - Photo de profil" class="w-full h-full object-cover">
-                </div>
-                <div class="absolute -inset-4 bg-gradient-to-r from-[#58a6ff]/20 to-[#1f6feb]/20 rounded-3xl blur-xl animate-pulse"></div>
-            </div>
-        </div>
+      </div>
+      <figure class="portrait"><img src="assets/portrait.webp" width="640" height="800" alt="Portrait de Shekina Banza" fetchpriority="high"></figure>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-32 px-6 bg-[#0d1117]/50 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-24">
-                <h2 class="text-5xl font-black mb-6 gradient-text">A propos de moi</h2>
-                <p class="text-xl text-slate-300 max-w-2xl mx-auto">Developpeur Full-Stack passionne avec une expertise technique reconnue en RDC.</p>
-            </div>
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-               <div class="space-y-8">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700">
-                        <h3 class="text-3xl font-bold mb-6">Mon parcours</h3>
-                        <p class="text-lg text-slate-300 leading-relaxed">
-                            Developpeur Full-Stack et Technicien Informatique avec plus de 8 ans d'experience dans la conception, le developpement et la maintenance de solutions web et logicielles. 
-                            Specialise en developpement front-end et back-end (PHP, JavaScript, HTML/CSS, WordPress), en conception d'API et en integration d'applications de gestion.
-                            Solide maitrise des bases de donnees (MySQL, SQL Server, MongoDB) ainsi que des environnements Windows et Linux.
-                            Habitude a travailler sur des projets varies allant des plateformes e-commerce aux systemes de reservation, je mets l'accent sur la performance, la securite et la fiabilite des solutions livrees.
-                        </p>
-                    </div>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 text-center">
-                        <div class="text-3xl font-black text-[#58a6ff] mb-2">8+</div>
-                        <div class="text-slate-300">Annees d'experience</div>
-                    </div>
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 text-center">
-                        <div class="text-3xl font-black text-[#58a6ff] mb-2">40+</div>
-                        <div class="text-slate-300">Projets realises</div>
-                    </div>
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 text-center">
-                        <div class="text-3xl font-black text-[#58a6ff] mb-2">12+</div>
-                        <div class="text-slate-300">Entreprises servies</div>
-                    </div>
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-6 rounded-2xl border border-slate-700 text-center">
-                        <div class="text-3xl font-black text-[#58a6ff] mb-2">3</div>
-                        <div class="text-slate-300">Secteurs d'activite</div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:col-span-2">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 space-y-4">
-                        <h4 class="font-bold text-xl">Formations</h4>
-                        <ul class="space-y-2 text-slate-300">
-                            <li>• Licence Conception Systemes Informatiques - I.S.S Lubumbashi (2022-2023)</li>
-                            <li>• Grade Informatique de gestion - I.S.S Lubumbashi (2020-2021)</li>
-                            <li>• Certifications AWS, Microsoft Azure, SQL Server 2014</li>
-                        </ul>
-                    </div>
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700">
-                        <h4 class="font-bold text-xl mb-4">Localisation</h4>
-                        <div class="text-2xl mb-4">Lubumbashi, RDC</div>
-                        <div class="space-y-1 text-slate-300">
-                            <p>Av. Du Palmier, Likasi - Lubumbashi</p>
-                            <p>+243 894 274 087</p>
-                            <p>shekina646@gmail.com</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="projects" class="section projects-section">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">Portfolio</p><h2>Projets réalisés</h2></div>
+          <a class="text-link" href="https://github.com/ShekinaBanza?tab=repositories">Dépôts GitHub</a>
         </div>
+        <div class="filters" role="group" aria-label="Filtrer les projets" hidden>
+          <button type="button" data-filter="Tous" aria-pressed="true">Tous</button><button type="button" data-filter="Commerce" aria-pressed="false">Commerce</button><button type="button" data-filter="Applications" aria-pressed="false">Applications</button><button type="button" data-filter="Outils métier" aria-pressed="false">Outils métier</button><button type="button" data-filter="Sites web" aria-pressed="false">Sites web</button>
+        </div>
+        <p class="sr-only" role="status" id="project-status"></p>
+        <div class="project-grid">
+          <article class="project-card" data-category="Commerce">
+        <div class="project-media cover"><img src="assets/projects/impano.webp" alt="Photo du catalogue Impano utilisée sur sa page d’accueil" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+          <p class="category">Commerce</p>
+          <h3>Impano</h3>
+          <p>Boutique installable dédiée au crochet fait main à Lubumbashi. Le back-office permet de gérer les produits, les contenus et les commandes.</p>
+          <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Tailwind CSS</li><li>PHP</li><li>MySQL</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/impano-style" aria-label="Voir le code de Impano sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card" data-category="Applications">
+        <div class="project-media cover"><img src="assets/projects/histoire.webp" alt="Page d’accueil de la plateforme Histoire de la RDC" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+          <p class="category">Applications</p>
+          <h3>Histoire de la RDC</h3>
+          <p>Plateforme éducative utilisable hors ligne avec atlas des provinces, chronologie et histoire des royaumes du Congo.</p>
+          <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/histoire-du-rdcongo" aria-label="Voir le code de Histoire de la RDC sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card" data-category="Applications">
+        <div class="project-media cover"><img src="assets/projects/ellipso.webp" alt="Écran d’accueil du jeu Ellipso" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+          <p class="category">Applications</p>
+          <h3>Ellipso</h3>
+          <p>Jeu de billard elliptique installable sur téléphone. Le joueur exploite les rebonds entre les foyers de l’ellipse pour résoudre les niveaux.</p>
+          <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li>PWA</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/-Ellipso" aria-label="Voir le code de Ellipso sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card" data-category="Applications">
+        <div class="project-media logo"><img src="assets/projects/moyo.webp" alt="Icône officielle de Moyo" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+          <p class="category">Applications</p>
+          <h3>Moyo</h3>
+          <p>Application installable de suivi du sommeil, de l’activité, des repas et des habitudes. Le suivi manuel fonctionne aussi sans montre connectée.</p>
+          <ul class="tags" aria-label="Technologies"><li>Laravel</li><li>React</li><li>TypeScript</li><li>MySQL</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/Moyo" aria-label="Voir le code de Moyo sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card" data-category="Outils métier">
+        <div class="project-media cover"><img src="assets/projects/sms.webp" alt="Écran de suivi des statuts SMS dans MboteSMS" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+          <p class="category">Outils métier</p>
+          <h3>MboteSMS</h3>
+          <p>Tableau de bord pour préparer des campagnes SMS, importer des contacts CSV et suivre les envois et les taux de livraison.</p>
+          <ul class="tags" aria-label="Technologies"><li>Node.js</li><li>JavaScript</li><li>Infobip</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/MboteSMS" aria-label="Voir le code de MboteSMS sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card" data-category="Outils métier">
+        <div class="project-media cover"><img src="assets/projects/extractor.webp" alt="Tableau de bord Data Extractor sans compte connecté" loading="lazy" decoding="async"></div>
+        <div class="project-content">
+          <p class="category">Outils métier</p>
+          <h3>Data Extractor</h3>
+          <p>Outil d’extraction de données Wialon pour les véhicules, les utilisateurs, les géofences et les rapports.</p>
+          <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>API Wialon</li><li>Excel</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/Data-Extractor" aria-label="Voir le code de Data Extractor sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Commerce">
+
+        <div class="project-content">
+          <p class="category">Commerce</p>
+          <h3>GBM Luxury</h3>
+          <p>Marketplace B2B et B2C avec catalogue, gestion des stocks, commandes et espace vendeur.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>JavaScript</li></ul>
+          <div class="project-links"><a href="https://bgm-shop.com/" aria-label="Visiter le site de GBM Luxury">Visiter le site</a></div>
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Commerce">
+
+        <div class="project-content">
+          <p class="category">Commerce</p>
+          <h3>Mon Livreur Perso</h3>
+          <p>Conception et développement d’une plateforme de commande et de livraison, avec intégration des paiements et gestion des commandes.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>API REST</li></ul>
+          <div class="project-links"><a href="https://github.com/ShekinaBanza/Mon-Livreur-Perso" aria-label="Voir le code de Mon Livreur Perso sur GitHub">Voir le code</a></div>
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Outils métier">
+
+        <div class="project-content">
+          <p class="category">Outils métier</p>
+          <h3>BCC NEXT</h3>
+          <p>Automatisation du reporting IFRS à partir des balances comptables, avec correspondance des comptes NPC et génération des états financiers.</p>
+          <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>React</li><li>MySQL</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Outils métier">
+
+        <div class="project-content">
+          <p class="category">Outils métier</p>
+          <h3>BCC Immo</h3>
+          <p>Registre des immobilisations avec affectations, mouvements, inventaires, amortissements et étiquettes d’identification.</p>
+          <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Laravel</li><li>MySQL</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Outils métier">
+
+        <div class="project-content">
+          <p class="category">Outils métier</p>
+          <h3>Masomo</h3>
+          <p>Plateforme de gestion scolaire pour les inscriptions, la discipline, les espaces parents et le suivi des paiements.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>Mobile Money</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Applications">
+
+        <div class="project-content">
+          <p class="category">Applications</p>
+          <h3>Gestion d’invitations</h3>
+          <p>Application web de gestion des invités et des plans de table, avec génération d’invitations PDF personnalisées.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>JavaScript</li><li>FPDF</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Sites web">
+
+        <div class="project-content">
+          <p class="category">Sites web</p>
+          <h3>Kutchi Media</h3>
+          <p>Site d’actualités consacré à la RDC, avec recherche et interface adaptée aux mobiles.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>Tailwind CSS</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Sites web">
+
+        <div class="project-content">
+          <p class="category">Sites web</p>
+          <h3>Cabinet Cedrick Kabangu</h3>
+          <p>Site vitrine pour un cabinet d’avocats avec présentation des services, blog juridique et demandes de consultation.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>HTML/CSS</li></ul>
+          <div class="project-links"><a href="https://cedrickabangu-avocat.com/" aria-label="Visiter le site de Cabinet Cedrick Kabangu">Visiter le site</a></div>
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Applications">
+
+        <div class="project-content">
+          <p class="category">Applications</p>
+          <h3>Ketney Bus et Ndambu Ndambu</h3>
+          <p>Contribution à deux plateformes de réservation et de paiement de billets pour le transport et les événements.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>API REST</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Outils métier">
+
+        <div class="project-content">
+          <p class="category">Outils métier</p>
+          <h3>Envoi Telegram</h3>
+          <p>Utilitaire PHP pour rédiger un message depuis un formulaire web et le transmettre à un bot Telegram.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>Bot API Telegram</li></ul>
+
+        </div>
+      </article>
+      <article class="project-card text-card" data-category="Applications">
+
+        <div class="project-content">
+          <p class="category">Applications</p>
+          <h3>Ocare et Osat</h3>
+          <p>Développement des interfaces administratives pour une plateforme médicale et un service de gestion de bornes Wi-Fi publiques chez ODI Group.</p>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>API REST</li></ul>
+
+        </div>
+      </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Experience Section - Timeline -->
-    <section id="experience" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-24">
-                <h2 class="text-5xl font-black mb-6 gradient-text">Experience Professionnelle</h2>
-                <p class="text-xl text-slate-300">Un parcours professionnel riche et evolutif de 2018 a 2026.</p>
-            </div>
-
-            <div class="timeline-container relative">
-                <div class="timeline-line"></div>
-
-                <!-- 2018-2019 -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2018</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Chef d'Agence</h3>
-                                <h4 class="text-lg font-semibold text-amber-400">Blessing Trans</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Gestion operationnelle de l'agence de transport</li>
-                            <li>• Supervision des equipes et coordination logistique</li>
-                            <li>• Gestion des relations clients et fournisseurs</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2020-2021 -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2020</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Developpeur Freelance</h3>
-                                <h4 class="text-lg font-semibold text-blue-400">Techno 3T3 (T3)</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Developpement applications web et desktop</li>
-                            <li>• Systeme de reservation de billets d'avion en ligne</li>
-                            <li>• Application desktop de reservation de billets de train</li>
-                            <li>• Logiciel de traitement de texte et aide a la redaction rapide</li>
-                            <li>• Applications Desktop (VB.NET, C#, Java)</li>
-                            <li>• Developpement Android (Android Studio)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2021 -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2021</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Developpeur Web Freelance</h3>
-                                <h4 class="text-lg font-semibold text-purple-400">Projet MIH Flex</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Conception et developpement d'une plateforme de formation en ligne</li>
-                            <li>• Systeme de gestion des cours et des apprenants</li>
-                            <li>• Interface intuitive et responsive design</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2021-2023 -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-red-500 to-rose-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2021</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Regisseur & Maintenancier Informatique</h3>
-                                <h4 class="text-lg font-semibold text-red-400">Nyota TV</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Reparation des equipements informatiques</li>
-                            <li>• Installation du reseau local de toute l'entreprise</li>
-                            <li>• Realisation des emissions de renom</li>
-                            <li>• Diffusion des matchs de la Ligue des Champions CAF et Linafoot RDC</li>
-                            <li>• Montage video & live streaming (OBS, VMIX)</li>
-                            <li>• Support technique et multimedia</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2022-2025 -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2022</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Archiviste & Realisateur Live Stream</h3>
-                                <h4 class="text-lg font-semibold text-orange-400">TP Mazembe</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Gestion et archivage des documents administratifs</li>
-                            <li>• Realisation des live streams des matchs du club</li>
-                            <li>• Production multimedia et diffusion en direct</li>
-                            <li>• Coordination technique des retransmissions</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2023-2025 ODI Group -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2023</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Developpeur Web</h3>
-                                <h4 class="text-lg font-semibold text-cyan-400">ODI Group</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• <strong>Ocare</strong> : Plateforme medicale en ligne</li>
-                            <li>• <strong>Osat</strong> : Plateforme de distribution internet pour bornes WiFi publiques</li>
-                            <li>• <strong>Ketney Bus</strong> : Plateforme de reservation de billets en ligne</li>
-                            <li>• <strong>Ndambu Ndambu</strong> : Plateforme de reservation de billets evenements/concerts</li>
-                            <li>• Developpement de la partie administrative des plateformes</li>
-                            <li>• API, MySQL, MongoDB, Firebase</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2023-2024 Ensemble -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2023</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">IT Gestionnaire BDD & Web</h3>
-                                <h4 class="text-lg font-semibold text-indigo-400">Ensemble Pour La Republique</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Conception et developpement du site web du parti</li>
-                            <li>• Gestion des bases de donnees (MySQL, MongoDB)</li>
-                            <li>• SMS & WhatsApp Marketing (InfoBip, Twilio)</li>
-                            <li>• Marketing digital et analyse de donnees web</li>
-                            <li>• Support IT et maintenance des systemes</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2024 Mon Livreur Perso -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2024</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Developpeur & Chef de Projet</h3>
-                                <h4 class="text-lg font-semibold text-emerald-400">Mon Livreur Perso (E-commerce)</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Conception et developpement de la plateforme e-commerce</li>
-                            <li>• Gestion de projet et coordination des equipes</li>
-                            <li>• Integration des systemes de paiement</li>
-                            <li>• Optimisation des performances et UX</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2024-2026 New Qovadis -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-green-500 to-lime-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2024</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">IT Support & Developpeur Web/Desktop</h3>
-                                <h4 class="text-lg font-semibold text-green-400">New Qovadis</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Developpement application de gestion de caisse et stock (VB.NET)</li>
-                            <li>• Maintenance informatique et cameras de surveillance</li>
-                            <li>• Gestion de bases de donnees SQL Server</li>
-                            <li>• Support IT et securite des systemes</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2025 Tayari Business -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-pink-500 to-rose-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2025</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">IT Support</h3>
-                                <h4 class="text-lg font-semibold text-pink-400">Tayari Business (Contrat MUMI Mining)</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Support informatique pour l'entreprise miniere MUMI</li>
-                            <li>• Maintenance des equipements et reseaux</li>
-                            <li>• Assistance technique et resolution des incidents</li>
-                            <li>• Gestion des infrastructures IT sur site minier</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2025 Radio Kifita -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2025</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Directeur Technique</h3>
-                                <h4 class="text-lg font-semibold text-[#58a6ff]">Radio Communautaire Kifita</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• Supervision et maintenance de l'infrastructure informatique</li>
-                            <li>• Gestion technique des equipements audio et reseaux</li>
-                            <li>• Support IT et optimisation des systemes</li>
-                            <li>• Contrat freelance - Direction technique de la radio</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2026 Projects -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card border-2 border-[#58a6ff]/50">
-                        <div class="flex items-center mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-r from-violet-500 to-purple-500 rounded-xl flex items-center justify-center text-lg font-bold shadow-lg mr-4">2026</div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white">Developpeur Freelance</h3>
-                                <h4 class="text-lg font-semibold text-violet-400">Projets Independants</h4>
-                            </div>
-                        </div>
-                        <ul class="text-slate-300 space-y-2 text-sm">
-                            <li>• <strong>Cedrick Kabangu Law Firm</strong> : Portfolio du cabinet d'avocats</li>
-                            <li>• <strong>Kutchi Media</strong> : Site d'actualites news</li>
-                            <li>• <strong>Site Hotel & Restaurant</strong> : Reservation de chambres et tables</li>
-                            <li>• <strong>BGM-Shop.com</strong> : Plateforme e-commerce B2B/B2C</li>
-                            <li>• Developpement full-stack et deploiement</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="skills" class="section shell">
+      <div class="section-heading"><div><p class="eyebrow">Technologies</p><h2>Compétences techniques</h2></div></div>
+      <div class="skills-grid"><article class="skill"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><h3>Front-end</h3><p>Interfaces web adaptatives et applications installables.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML/CSS</li><li>Tailwind CSS</li><li>Bootstrap</li><li>Vue.js</li><li>PWA</li></ul></article>
+<article class="skill"><i class="fa-solid fa-server" aria-hidden="true"></i><h3>Back-end et API</h3><p>Services métier, intégrations et API REST.</p><ul class="tags"><li>PHP</li><li>Laravel</li><li>Python</li><li>FastAPI</li><li>API REST</li><li>WordPress</li></ul></article>
+<article class="skill"><i class="fa-solid fa-database" aria-hidden="true"></i><h3>Données</h3><p>Modélisation, requêtes et gestion des données applicatives.</p><ul class="tags"><li>MySQL</li><li>SQL Server</li><li>MongoDB</li><li>SQLite</li><li>Firebase</li></ul></article>
+<article class="skill"><i class="fa-solid fa-terminal" aria-hidden="true"></i><h3>Desktop et déploiement</h3><p>Applications de gestion, hébergement et maintenance.</p><ul class="tags"><li>VB.NET</li><li>C#</li><li>C/C++</li><li>Java</li><li>Git/GitHub</li><li>Linux</li><li>cPanel</li><li>UML</li></ul></article></div>
     </section>
 
-    <!-- Visitor Analytics Section -->
-    <section id="analytics" class="py-20 px-6 bg-[#0d1117]/50 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-black mb-6 gradient-text">Analytics des Visiteurs</h2>
-                <p class="text-xl text-slate-300">Visualisation en temps reel des visiteurs du portfolio</p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 text-center">
-                    <div class="text-5xl font-black text-[#58a6ff] mb-2" id="total-visitors">0</div>
-                    <div class="text-slate-300 text-lg">Visiteurs Totaux</div>
-                </div>
-                <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 text-center">
-                    <div class="text-5xl font-black text-green-400 mb-2" id="today-visitors">0</div>
-                    <div class="text-slate-300 text-lg">Visites Aujourd'hui</div>
-                </div>
-                <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 text-center">
-                    <div class="text-5xl font-black text-orange-400 mb-2" id="unique-countries">0</div>
-                    <div class="text-slate-300 text-lg">Pays Differents</div>
-                </div>
-            </div>
-            <div class="mt-12 grid md:grid-cols-2 gap-8">
-                <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700">
-                    <h3 class="text-2xl font-bold mb-6">Repartition par Pays</h3>
-                    <canvas id="countriesChart"></canvas>
-                </div>
-                <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700">
-                    <h3 class="text-2xl font-bold mb-6">Visites par Jour (7 derniers jours)</h3>
-                    <canvas id="dailyChart"></canvas>
-                </div>
-            </div>
-        </div>
+    <section id="about" class="section about-section">
+      <div class="shell about-inner">
+        <div><p class="eyebrow">Profil</p><h2>À propos</h2></div>
+        <div><p>Développeur web et desktop depuis 2018, je travaille sur des applications de gestion, des plateformes de réservation et des services web en RDC. J’interviens de la conception du parcours utilisateur au déploiement.</p>
+        <p>Je suis titulaire d’une licence en informatique, option Conception des systèmes informatiques, à l’ISS Lubumbashi.</p>
+        <a class="text-link" href="CV%20SHEKINA%20MODE%20IT%20DEV%20BACK.pdf" download>Télécharger mon CV</a></div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-24">
-                <h2 class="text-5xl font-black mb-6 gradient-text">Competences Techniques</h2>
-                <p class="text-xl text-slate-300">Stack technologique complete pour vos projets.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 hover:border-[#58a6ff]/50 hover:bg-[#21262d]/70 transition-all group-hover:scale-105 shadow-xl">
-                        <div class="flex items-center mb-6">
-                            <div class="w-12 h-12 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] rounded-2xl flex items-center justify-center mr-4">
-                                <i class="fas fa-globe text-xl"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold">Web Development</h3>
-                        </div>
-                        <ul class="space-y-3 text-slate-300">
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>PHP, JavaScript, HTML5/CSS3</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>React, Vue.js, Tailwind CSS</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>WordPress, CMS & Web Mastering</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>API REST & GraphQL</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 hover:border-[#58a6ff]/50 hover:bg-[#21262d]/70 transition-all group-hover:scale-105 shadow-xl">
-                        <div class="flex items-center mb-6">
-                            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mr-4">
-                                <i class="fas fa-server text-xl"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold">Backend / DB</h3>
-                        </div>
-                        <ul class="space-y-3 text-slate-300">
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>MySQL, SQL Server, MongoDB</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>PHP Backend APIs</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Firebase & NoSQL</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Database Management</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 hover:border-[#58a6ff]/50 hover:bg-[#21262d]/70 transition-all group-hover:scale-105 shadow-xl">
-                        <div class="flex items-center mb-6">
-                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mr-4">
-                                <i class="fas fa-laptop-code text-xl"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold">Desktop & Mobile</h3>
-                        </div>
-                        <ul class="space-y-3 text-slate-300">
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>VB.NET, C/C++, Java</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Android Studio</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Windows Server, Linux</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>IT Support & Maintenance</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700 hover:border-[#58a6ff]/50 hover:bg-[#21262d]/70 transition-all group-hover:scale-105 shadow-xl">
-                        <div class="flex items-center mb-6">
-                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl flex items-center justify-center mr-4">
-                                <i class="fas fa-cogs text-xl"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold">DevOps & Other</h3>
-                        </div>
-                        <ul class="space-y-3 text-slate-300">
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>AWS, Microsoft Azure</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Reseaux & Securite IT</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Live Streaming (OBS, VMIX)</li>
-                            <li class="flex items-center"><i class="fas fa-check-circle text-green-400 mr-3"></i>Gestion de projets</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="experience" class="section shell">
+      <div class="section-heading"><div><p class="eyebrow">Parcours</p><h2>Expérience professionnelle</h2></div></div>
+      <div class="experience-grid"><details class="job"><summary><time>2026</time><span><strong>Projets indépendants</strong><small>Développeur Freelance</small></span></summary><ul><li>Cedrick Kabangu Law Firm : Portfolio du cabinet d&#x27;avocats</li><li>Kutchi Media : Site d&#x27;actualites news</li><li>Site Hotel &amp; Restaurant : Reservation de chambres et tables</li><li>BGM-Shop.com : Plateforme e-commerce B2B/B2C</li><li>Développement full-stack et déploiement</li></ul></details>
+<details class="job"><summary><time>2025</time><span><strong>Radio Communautaire Kifita</strong><small>Directeur Technique</small></span></summary><ul><li>Supervision et maintenance de l&#x27;infrastructure informatique</li><li>Gestion technique des équipements audio et réseaux</li><li>Support IT et optimisation des systèmes</li><li>Contrat freelance - Direction technique de la radio</li></ul></details>
+<details class="job"><summary><time>2025</time><span><strong>Tayari Business (Contrat MUMI Mining)</strong><small>Support informatique</small></span></summary><ul><li>Support informatique pour l&#x27;entreprise minière MUMI</li><li>Maintenance des équipements et réseaux</li><li>Assistance technique et résolution des incidents</li><li>Gestion des infrastructures IT sur site minier</li></ul></details>
+<details class="job"><summary><time>2024</time><span><strong>New Qovadis</strong><small>Support informatique et développement web et desktop</small></span></summary><ul><li>Développement application de gestion de caisse et stock (VB.NET)</li><li>Maintenance informatique et caméras de surveillance</li><li>Gestion de bases de données SQL Server</li><li>Support IT et sécurité des systèmes</li></ul></details>
+<details class="job"><summary><time>2024</time><span><strong>Mon Livreur Perso (E-commerce)</strong><small>Développeur et chef de projet</small></span></summary><ul><li>Conception et développement de la plateforme e-commerce</li><li>Gestion de projet et coordination des équipes</li><li>Intégration des systèmes de paiement</li><li>Optimisation des performances et UX</li></ul></details>
+<details class="job"><summary><time>2023</time><span><strong>Ensemble Pour La République</strong><small>Gestionnaire de bases de données et développeur web</small></span></summary><ul><li>Conception et développement du site web du parti</li><li>Gestion des bases de données (MySQL, MongoDB)</li><li>SMS &amp; WhatsApp Marketing (InfoBip, Twilio)</li><li>Marketing digital et analyse de données web</li><li>Support IT et maintenance des systèmes</li></ul></details>
+<details class="job"><summary><time>2023</time><span><strong>ODI Group</strong><small>Développeur Web</small></span></summary><ul><li>Ocare : Plateforme médicale en ligne</li><li>Osat : Plateforme de distribution internet pour bornes WiFi publiques</li><li>Ketney Bus : Plateforme de réservation de billets en ligne</li><li>Ndambu Ndambu : Plateforme de réservation de billets événements/concerts</li><li>Développement de la partie administrative des plateformes</li><li>API, MySQL, MongoDB, Firebase</li></ul></details>
+<details class="job"><summary><time>2022</time><span><strong>TP Mazembe</strong><small>Archiviste et réalisateur de diffusions en direct</small></span></summary><ul><li>Gestion et archivage des documents administratifs</li><li>Realisation des live streams des matchs du club</li><li>Production multimedia et diffusion en direct</li><li>Coordination technique des retransmissions</li></ul></details>
+<details class="job"><summary><time>2021</time><span><strong>Nyota TV</strong><small>Régisseur et technicien informatique</small></span></summary><ul><li>Reparation des équipements informatiques</li><li>Installation du reseau local de toute l&#x27;entreprise</li><li>Realisation des emissions de renom</li><li>Diffusion des matchs de la Ligue des Champions CAF et Linafoot RDC</li><li>Montage video &amp; live streaming (OBS, VMIX)</li><li>Support technique et multimedia</li></ul></details>
+<details class="job"><summary><time>2021</time><span><strong>Projet MIH Flex</strong><small>Développeur Web Freelance</small></span></summary><ul><li>Conception et développement d&#x27;une plateforme de formation en ligne</li><li>Système de gestion des cours et des apprenants</li><li>Interface intuitive et responsive design</li></ul></details>
+<details class="job"><summary><time>2020</time><span><strong>Techno 3T3 (T3)</strong><small>Développeur Freelance</small></span></summary><ul><li>Développement applications web et desktop</li><li>Système de réservation de billets d&#x27;avion en ligne</li><li>Application desktop de réservation de billets de train</li><li>Logiciel de traitement de texte et aide à la rédaction rapide</li><li>Applications Desktop (VB.NET, C#, Java)</li><li>Développement Android (Android Studio)</li></ul></details>
+<details class="job"><summary><time>2018</time><span><strong>Blessing Trans</strong><small>Chef d’agence</small></span></summary><ul><li>Gestion opérationnelle de l&#x27;agence de transport</li><li>Supervision des équipes et coordination logistique</li><li>Gestion des relations clients et fournisseurs</li></ul></details></div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-32 px-6 bg-[#0d1117]/50 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-24">
-                <h2 class="text-5xl font-black mb-6 gradient-text">Projets Realises</h2>
-                <p class="text-xl text-slate-300">Quelques projets qui illustrent mon expertise technique.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl rounded-3xl overflow-hidden border border-slate-700 hover:border-[#58a6ff]/50 hover:scale-105 transition-all shadow-2xl">
-                        <div class="h-48 bg-gradient-to-br from-[#58a6ff]/30 to-[#1f6feb]/30 group-hover:from-[#58a6ff]/50 group-hover:to-[#1f6feb]/50 transition-all flex items-center justify-center">
-                            <i class="fas fa-school text-5xl opacity-50"></i>
-                        </div>
-                        <div class="p-8">
-                            <h3 class="text-2xl font-bold mb-3">Plateforme SaaS Gestion Ecole</h3>
-                            <p class="text-slate-300 mb-6">Systeme complet SaaS de gestion scolaire avec paiements Mobile Money (MTN/Orange), inscriptions, notes et dashboard admin.</p>
-                            <div class="flex space-x-4 text-sm text-[#58a6ff] font-semibold">
-                                <span>PHP</span><span>MySQL</span><span>Mobile Money API</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl rounded-3xl overflow-hidden border border-slate-700 hover:border-green-500/50 hover:scale-105 transition-all shadow-2xl">
-                        <div class="h-48 bg-gradient-to-br from-green-500/30 to-emerald-500/30 group-hover:from-green-500/50 group-hover:to-emerald-500/50 transition-all flex items-center justify-center">
-                            <i class="fas fa-newspaper text-5xl opacity-50"></i>
-                        </div>
-                        <div class="p-8">
-                            <h3 class="text-2xl font-bold mb-3">Kutchi Media - Actualites</h3>
-                            <p class="text-slate-300 mb-6">Site d'actualites kutchimedia.info - agregation d'actualites RDC, recherche avancee et interface responsive.</p>
-                            <div class="flex space-x-4 text-sm text-green-400 font-semibold">
-                                <span>Full-Stack</span><span>PHP</span><span>Tailwind</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl rounded-3xl overflow-hidden border border-slate-700 hover:border-blue-500/50 hover:scale-105 transition-all shadow-2xl">
-                        <div class="h-48 bg-gradient-to-br from-blue-500/30 to-cyan-500/30 group-hover:from-blue-500/50 group-hover:to-cyan-500/50 transition-all flex items-center justify-center">
-                            <i class="fas fa-gavel text-5xl opacity-50"></i>
-                        </div>
-                        <div class="p-8">
-                            <h3 class="text-2xl font-bold mb-3">Cedrick Kabangu Law Firm</h3>
-                            <p class="text-slate-300 mb-6">Portfolio professionnel cedrickabangu-avocat.com avec gestion de consultations, blog juridique et formulaire securise.</p>
-                            <div class="flex space-x-4 text-sm text-blue-400 font-semibold">
-                                <span>PHP</span><span>MySQL</span><span>Responsive</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl rounded-3xl overflow-hidden border border-slate-700 hover:border-orange-500/50 hover:scale-105 transition-all shadow-2xl">
-                        <div class="h-48 bg-gradient-to-br from-orange-500/30 to-yellow-500/30 group-hover:from-orange-500/50 group-hover:to-yellow-500/50 transition-all flex items-center justify-center">
-                            <i class="fas fa-bus text-5xl opacity-50"></i>
-                        </div>
-                        <div class="p-8">
-                            <h3 class="text-2xl font-bold mb-3">Ketney Bus / Ndambu Ndambu</h3>
-                            <p class="text-slate-300 mb-6">Plateformes de reservation de billets en ligne pour bus et evenements/concerts avec paiement integre.</p>
-                            <div class="flex space-x-4 text-sm text-orange-400 font-semibold">
-                                <span>PHP</span><span>API REST</span><span>MySQL</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl rounded-3xl overflow-hidden border border-slate-700 hover:border-purple-500/50 hover:scale-105 transition-all shadow-2xl">
-                        <div class="h-48 bg-gradient-to-br from-purple-500/30 to-pink-500/30 group-hover:from-purple-500/50 group-hover:to-pink-500/50 transition-all flex items-center justify-center">
-                            <i class="fas fa-shopping-cart text-5xl opacity-50"></i>
-                        </div>
-                        <div class="p-8">
-                            <h3 class="text-2xl font-bold mb-3">BGM-Shop.com (E-commerce B2B/B2C)</h3>
-                            <p class="text-slate-300 mb-6">Plateforme e-commerce complete avec gestion des stocks, paiements et interface admin pour vente en gros et au detail.</p>
-                            <div class="flex space-x-4 text-sm text-purple-400 font-semibold">
-                                <span>PHP</span><span>JavaScript</span><span>Tailwind</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="group">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl rounded-3xl overflow-hidden border border-slate-700 hover:border-gray-500/50 hover:scale-105 transition-all shadow-2xl">
-                        <div class="h-48 bg-gradient-to-br from-gray-500/30 to-slate-500/30 group-hover:from-gray-500/50 group-hover:to-slate-500/50 transition-all flex items-center justify-center">
-                            <i class="fas fa-lock text-5xl opacity-50"></i>
-                        </div>
-                        <div class="p-8">
-                            <h3 class="text-2xl font-bold mb-3">Applications Confidentielles</h3>
-                            <p class="text-slate-300 mb-6">+15 applications privees pour entreprises (gestion interne, ERP custom, systemes proprietaires).</p>
-                            <div class="flex space-x-4 text-sm text-gray-400 font-semibold">
-                                <span>VB.NET</span><span>PHP</span><span>Confidential</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="contact" class="shell contact-section">
+      <div class="contact-panel">
+        <p class="eyebrow">Contact</p>
+        <h2>Travaillons ensemble.</h2>
+        <p>Pour discuter d’une mission ou d’un projet, écris-moi directement.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:shekina646@gmail.com">Envoyer un e-mail</a>
+          <a class="button" href="https://wa.me/243894274087">WhatsApp</a>
         </div>
+        <a class="text-link mail" href="mailto:shekina646@gmail.com">shekina646@gmail.com</a>
+      </div>
     </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-32 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="space-y-8">
-                <div>
-                    <h2 class="text-5xl font-black mb-6 gradient-text">Travaillons ensemble</h2>
-                    <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">Besoin d'un developpeur Full-Stack experimente base en RDC ? Contactez-moi des maintenant.</p>
-                </div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="bg-[#21262d]/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-700">
-                        <h3 class="text-2xl font-bold mb-6">Contact rapide</h3>
-                        <div class="space-y-4 text-left">
-                            <p class="flex items-center"><i class="fas fa-phone text-green-400 mr-4 text-xl"></i>+243 894 274 087</p>
-                            <p class="flex items-center"><i class="fas fa-envelope text-[#58a6ff] mr-4 text-xl"></i>shekina646@gmail.com</p>
-                            <p class="flex items-center"><i class="fas fa-map-marker-alt text-orange-400 mr-4 text-xl"></i>Av. Du Palmier, Likasi - Lubumbashi</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex flex-wrap gap-4 justify-center">
-                    <a href="https://github.com/ShekinaBanza" target="_blank" rel="noopener noreferrer" class="w-16 h-16 bg-[#21262d]/50 backdrop-blur-xl rounded-2xl flex items-center justify-center hover:bg-[#58a6ff] transition-all shadow-xl hover:shadow-2xl">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/shekina-banza" target="_blank" rel="noopener noreferrer" class="w-16 h-16 bg-[#21262d]/50 backdrop-blur-xl rounded-2xl flex items-center justify-center hover:bg-blue-600 transition-all shadow-xl hover:shadow-2xl">
-                        <i class="fab fa-linkedin text-xl"></i>
-                    </a>
-                    <a href="#" onclick="downloadCV()" class="w-16 h-16 bg-[#21262d]/50 backdrop-blur-xl rounded-2xl flex items-center justify-center hover:bg-gradient-to-r hover:from-[#58a6ff] hover:to-[#1f6feb] transition-all shadow-xl hover:shadow-2xl">
-                        <i class="fas fa-file-pdf text-xl"></i>
-                    </a>
-                </div>
-                <div class="bg-[#21262d]/50 backdrop-blur-xl p-10 rounded-3xl border border-slate-700 md:col-span-2">
-                    <form id="contactForm" class="space-y-6">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <input type="text" id="nom" placeholder="Votre nom complet *" required class="w-full p-5 bg-[#161b22]/50 border-2 border-slate-600 rounded-2xl text-white placeholder-slate-400 focus:border-[#58a6ff] focus:outline-none transition-all">
-                            <input type="email" id="email" placeholder="Votre email *" required class="w-full p-5 bg-[#161b22]/50 border-2 border-slate-600 rounded-2xl text-white placeholder-slate-400 focus:border-[#58a6ff] focus:outline-none transition-all">
-                        </div>
-                        <input type="tel" id="telephone" placeholder="Votre telephone (optionnel)" class="w-full p-5 bg-[#161b22]/50 border-2 border-slate-600 rounded-2xl text-white placeholder-slate-400 focus:border-[#58a6ff] focus:outline-none transition-all">
-                        <select id="service" class="w-full p-5 bg-[#161b22]/50 border-2 border-slate-600 rounded-2xl text-white placeholder-slate-400 focus:border-[#58a6ff] focus:outline-none transition-all">
-                            <option value="">Type de projet</option>
-                            <option value="website">Site Web / E-commerce</option>
-                            <option value="application">Application Web/Mobile</option>
-                            <option value="maintenance">Maintenance IT</option>
-                            <option value="formation">Formation Developpement</option>
-                            <option value="autre">Autre projet</option>
-                        </select>
-                        <textarea id="message" rows="5" placeholder="Decrivez votre projet en detail *" required class="w-full p-5 bg-[#161b22]/50 border-2 border-slate-600 rounded-2xl text-white placeholder-slate-400 focus:border-[#58a6ff] focus:outline-none transition-all resize-none"></textarea>
-                        <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] text-white font-bold py-5 px-8 rounded-2xl hover:from-[#4694f0] hover:to-[#1a75e0] transform hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl text-lg relative overflow-hidden">
-                            <span class="btn-content flex items-center justify-center">
-                                <i class="fas fa-paper-plane mr-2"></i>Envoyer le message
-                            </span>
-                            <div class="loader hidden absolute inset-0 bg-gradient-to-r from-[#58a6ff] to-[#1f6feb] flex items-center justify-center">
-                                <i class="fas fa-spinner fa-spin text-xl"></i>
-                            </div>
-                        </button>
-                        <div id="formMessage" class="hidden p-4 rounded-2xl font-semibold text-center transition-all duration-300"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-        <div class="mt-24 pt-12 border-t border-slate-700">
-            <p class="text-slate-500 text-center">&copy; 2026 Shekina Banza Wandelewe. Tous droits reserves. Developpeur Full-Stack base Lubumbashi, RDC.</p>
-        </div>
-    </section>
-
-    <script>
-        // Typed.js animation - FIX: use double quotes to avoid apostrophe issues
-        new Typed("#typed-text", {
-            strings: ["Wandelewe", "Full-Stack Developer", "IT Expert RDC", "8+ ans d experience"],
-            typeSpeed: 80,
-            backSpeed: 50,
-            backDelay: 1500,
-            loop: true
-        });
-
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-
-        // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-
-        // ==================== VISITOR TRACKING SYSTEM ====================
-        // Get visitor info using IP geolocation (no GPS required)
-        async function getVisitorInfo() {
-            try {
-                const response = await fetch('https://ipapi.co/json/');
-                const data = await response.json();
-                return {
-                    ip: data.ip,
-                    city: data.city,
-                    region: data.region,
-                    country: data.country_name,
-                    countryCode: data.country_code,
-                    lat: data.latitude,
-                    lon: data.longitude,
-                    timezone: data.timezone,
-                    isp: data.org
-                };
-            } catch (error) {
-                console.log('IP geolocation failed, using fallback');
-                return {
-                    ip: 'unknown',
-                    city: 'Inconnu',
-                    region: 'Inconnu',
-                    country: 'Inconnu',
-                    countryCode: 'XX',
-                    lat: 0,
-                    lon: 0,
-                    timezone: 'UTC',
-                    isp: 'Unknown'
-                };
-            }
-        }
-
-        // Track visitor
-        async function trackVisitor() {
-            const info = await getVisitorInfo();
-            const now = new Date();
-            const today = now.toISOString().split('T')[0];
-            const sessionId = 'session_' + now.getTime() + '_' + Math.random().toString(36).substr(2, 9);
-
-            // Update local display
-            document.getElementById('visitor-location').textContent = info.city + ', ' + info.country;
-
-            // Store in localStorage for persistence
-            let visits = JSON.parse(localStorage.getItem('portfolio_visits') || '[]');
-            const visitRecord = {
-                sessionId: sessionId,
-                timestamp: now.toISOString(),
-                date: today,
-                city: info.city,
-                region: info.region,
-                country: info.country,
-                countryCode: info.countryCode,
-                lat: info.lat,
-                lon: info.lon
-            };
-            visits.push(visitRecord);
-
-            // Handle storage quota exceeded
-            try {
-                localStorage.setItem('portfolio_visits', JSON.stringify(visits));
-            } catch (e) {
-                console.warn('Storage quota exceeded, keeping last 50 visits');
-                visits = visits.slice(-50);
-                localStorage.setItem('portfolio_visits', JSON.stringify(visits));
-            }
-
-            // Update stats
-            updateStats(visits);
-
-            // Simulate online users (random between 1-5)
-            const onlineUsers = Math.floor(Math.random() * 5) + 1;
-            document.getElementById('online-count').textContent = onlineUsers;
-            document.getElementById('visitor-count').textContent = visits.length;
-
-            // Show visitor badge with animation
-            const badge = document.getElementById('visitor-stats');
-            badge.style.opacity = '0';
-            badge.style.transform = 'translateY(20px)';
-            setTimeout(() => {
-                badge.style.transition = 'all 0.5s ease';
-                badge.style.opacity = '1';
-                badge.style.transform = 'translateY(0)';
-            }, 1000);
-
-            return info;
-        }
-
-        function updateStats(visits) {
-            const today = new Date().toISOString().split('T')[0];
-            const todayVisits = visits.filter(v => v.date === today);
-            const countries = {};
-            const daily = {};
-
-            visits.forEach(v => {
-                countries[v.country] = (countries[v.country] || 0) + 1;
-                daily[v.date] = (daily[v.date] || 0) + 1;
-            });
-
-            document.getElementById('total-visitors').textContent = visits.length;
-            document.getElementById('today-visitors').textContent = todayVisits.length;
-            document.getElementById('unique-countries').textContent = Object.keys(countries).length;
-
-            // Update charts
-            updateCharts(countries, daily);
-        }
-
-        function updateCharts(countries, daily) {
-            // Countries chart
-            const ctx1 = document.getElementById('countriesChart');
-            if(ctx1 && Object.keys(countries).length > 0) {
-                const countryLabels = Object.keys(countries).slice(0, 8);
-                const countryData = countryLabels.map(c => countries[c]);
-
-                new Chart(ctx1, {
-                    type: 'doughnut',
-                    data: {
-                        labels: countryLabels,
-                        datasets: [{
-                            data: countryData,
-                            backgroundColor: [
-                                '#58a6ff', '#1f6feb', '#238636', '#8957e5',
-                                '#d29922', '#da3633', '#f0883e', '#a371f7'
-                            ],
-                            borderWidth: 0
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: { position: 'bottom', labels: { color: '#c9d1d9' } }
-                        }
-                    }
-                });
-            }
-
-            // Daily chart
-            const ctx2 = document.getElementById('dailyChart');
-            if(ctx2 && Object.keys(daily).length > 0) {
-                const last7Days = Object.keys(daily).sort().slice(-7);
-                const dailyData = last7Days.map(d => daily[d]);
-
-                new Chart(ctx2, {
-                    type: 'line',
-                    data: {
-                        labels: last7Days.map(d => d.slice(5)),
-                        datasets: [{
-                            label: 'Visites',
-                            data: dailyData,
-                            borderColor: '#58a6ff',
-                            backgroundColor: 'rgba(88, 166, 255, 0.1)',
-                            fill: true,
-                            tension: 0.4
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: { display: false }
-                        },
-                        scales: {
-                            y: { ticks: { color: '#c9d1d9' }, grid: { color: '#30363d' } },
-                            x: { ticks: { color: '#c9d1d9' }, grid: { color: '#30363d' } }
-                        }
-                    }
-                });
-            }
-        }
-
-        // Initialize tracking on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            trackVisitor();
-        });
-
-        // ==================== CONTACT FORM ====================
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const submitBtn = document.getElementById('submitBtn');
-            const btnContent = submitBtn.querySelector('.btn-content');
-            const loader = submitBtn.querySelector('.loader');
-            const formMessage = document.getElementById('formMessage');
-
-            submitBtn.disabled = true;
-            btnContent.classList.add('hidden');
-            loader.classList.remove('hidden');
-            formMessage.classList.remove('hidden');
-
-            const formData = {
-                nom: document.getElementById('nom').value,
-                email: document.getElementById('email').value,
-                telephone: document.getElementById('telephone').value,
-                service: document.getElementById('service').value,
-                message: document.getElementById('message').value,
-                date: new Date().toLocaleString('fr-FR')
-            };
-
-            const sujet = "Nouveau contact portfolio: " + formData.nom + " - " + formData.service;
-            const corpsEmail = "NOUVEAU CONTACT PORTFOLIO SHEKINA BANZA
-
-Nom: " + formData.nom + "
-Email: " + formData.email + "
-Telephone: " + (formData.telephone || 'Non fourni') + "
-Service: " + formData.service + "
-Date: " + formData.date + "
-
-MESSAGE:
-" + formData.message + "
-
----
-Portfolio: https://shekinabanza.github.io/Shekina-Banza
-GitHub: https://github.com/ShekinaBanza";
-
-            // Use mailto fallback since EmailJS v3 requires new SDK
-            const mailtoLink = "mailto:shekina646@gmail.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corpsEmail);
-            window.location.href = mailtoLink;
-            formMessage.textContent = "Ouvrez votre client email pour envoyer le message !";
-            formMessage.className = "p-4 rounded-2xl font-semibold text-center bg-blue-500/20 border-2 border-blue-500/50 text-blue-300";
-
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                btnContent.classList.remove('hidden');
-                loader.classList.add('hidden');
-            }, 2000);
-        });
-
-        function downloadCV() {
-            window.open("CV-SHEKINA-MODE-IT-DEV-BACK.pdf", '_blank');
-        }
-
-        // Intersection Observer for animations
-        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.group, .timeline-item').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            observer.observe(el);
-        });
-    </script>
+  </main>
+  <footer class="shell footer">
+    <span>© <time datetime="2026">2026</time> Shekina Banza</span>
+    <div><a href="https://github.com/ShekinaBanza">GitHub</a><a href="https://www.linkedin.com/in/shekina-banza/">LinkedIn</a></div>
+  </footer>
 </body>
 </html>
